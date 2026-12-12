@@ -1,252 +1,652 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset=utf-8>
-<title>Geometric Fractals</title>
-</head>
-
-<BODY>
-
-  <LABEL> Fractal type: </LABEL>
-  <SELECT id='ntypes' onchange="typeChange();">
-    <OPTION value="0">-1-Koch Snowflake</OPTION>
-    <OPTION value="1">...Koch Snowflake Inverse</OPTION>
-    <OPTION value="2">-2-Triangle, both side growth </OPTION>
-    <OPTION value="3">...Triangle, both side growth Inverse</OPTION>
-    <OPTION value="4">-3-Tringle, alternate side growth </OPTION>
-    <OPTION value="5">-4-Sierpinski Triangle 1</OPTION>
-  </SELECT>
-
-
-  <LABEL> Level: </LABEL>
-    <SELECT id='nLevels' onchange="levelChange();">
-    <OPTION value="0">0</OPTION>
-    <OPTION value="1">1</OPTION>
-    <OPTION value="2">2</OPTION>
-    <OPTION value="3">3</OPTION>
-    <OPTION value="4">4</OPTION>
-    <OPTION value="5">5</OPTION>
-    <OPTION value="6">6</OPTION>
-    <OPTION value="7">7</OPTION>
-  </SELECT>
-
-<P>
-  <canvas id="mycanvas" width="800" height="800"
-        onmousedrag="moveHandler(event);"
-        onmousedown="mouseDownHandler(event);">
-  This text is displayed if your browser does not support HTML5 Canvas.
-  </canvas>
-
-  <script type="text/javascript">
-  <!--
-    var typ, nLev;
-
-    function moveHandler(event)
-    {
-    }
-    function mouseDownHandler(event)
-    {
-    }
-    function drawSnowFlake(typ, nLev)               // function to draw the diagram.
-    {
-        switch (typ) {
-
-        case 0:                                 // case wise information is stored.
-            var xct = 3;                        // xct is number of sides at the begining.
-            var multiple = 4;                   // multiple is the variable which tells how is one side converted in next level.
-            var factor = 3;                     // factor is factor by which length of one side is reduced in next level.
-            var xside = 1.5;                    // xside is intial side length.
-            var xP = new Array(xct);            // xP array stores information about angles for initial diagram.
-            xP[0] = 2;
-            xP[1] = 2;
-            xP[2] = 2;
-            var xlP = new Array(multiple-1)     //xlP array stores information about angles for fractal to be made.
-            xlP[0] = -1;
-            xlP[1] =  2;
-            xlP[2] = -1;
-            break;
-        case 1:
-            var xct = 3;
-            var multiple = 4;
-            var factor = 3;
-            var xside = 1.5;
-            var xP = new Array(xct);
-            xP[0] = -2;
-            xP[1] = -2;
-            xP[2] = -2;
-            var xlP = new Array(multiple-1)
-            xlP[0] = -1;
-            xlP[1] =  2;
-            xlP[2] = -1;
-            break;
-
-        case 2:
-            var xct = 3;
-            var multiple = 7;
-            var factor = 3;
-            var xside = 1.5;
-            var xP = new Array(xct);
-            xP[0] = 2;
-            xP[1] = 2;
-            xP[2] = 2;
-            var xlP = new Array(multiple-1)
-            xlP[0] = -1;
-            xlP[1] = 2;
-            xlP[2] = 1;
-            xlP[3] = 2;
-            xlP[4] = 2;
-            xlP[5] = 0;
-            break;
-        case 3:
-            var xct = 3;
-            var multiple = 7;
-            var factor = 3;
-            var xside = 1.5;
-            var xP = new Array(xct);
-            xP[0] = -2;
-            xP[1] = -2;
-            xP[2] = -2;
-            var xlP = new Array(multiple-1)
-            xlP[0] = -1;
-            xlP[1] = 2;
-            xlP[2] = 1;
-            xlP[3] = 2;
-            xlP[4] = 2;
-            xlP[5] = 0;
-            break;
-
-
-        case 4:
-            var xct = 3;
-            var multiple = 7;
-            var factor = 5;
-            var xside = 1.5;
-            var xP = new Array(xct);
-            xP[0] = 2;
-            xP[1] = 2;
-            xP[2] = 2;
-            var xlP = new Array(multiple-1)
-            xlP[0] = -1;
-            xlP[1] =  2;
-            xlP[2] = -1;
-            xlP[3] = 1;
-            xlP[4] = -2;
-            xlP[5] = 1;
-            break;
-
-        case 5:
-            var xct = 3;
-            var multiple = 5;
-            var factor = 2;
-            var xside = 0.8;
-            var xP = new Array(xct);
-            xP[0] = 2;
-            xP[1] = 2;
-            xP[2] = 2;
-            var xlP = new Array(multiple-1)
-            xlP[0] = -2;
-            xlP[1] = 2;
-            xlP[2] = 2;
-            xlP[3] = -2;
-            break;
-
-        default :
-            var xct = 3;
-            var multiple = 4;
-            var factor = 3;
-            var xP = new Array(xct);
-            xP[0] = 2;
-            xP[1] = 2;
-            xP[2] = 2;
-            var xlP = new Array(multiple-1)
-            xlP[0] = -1;
-            xlP[1] =  2;
-            xlP[2] = -1;
-            break;
-
-        }
-
-
-        var ct = xct;                   // this part of code create arrays for complete diagram.
-        for (i = 0; i < nLev; i++)
-           {ct *= multiple;}
-        var i, j, k, l;
-        var oldP = new Array(ct);
-        var P = new Array(ct);
-        var tmpP;
-        var x, y, side;
-        side = xside;
-        for(l = 0; l < multiple-1; l++)
-            {P[l] = xP[l];}
-        ct = xct;
-        for (i = 0; i < nLev; i++) {
-            tmpP = oldP;
-            oldP = P;
-            P = tmpP;
-            k = 0;
-            for (j = 0; j < ct; j++) {
-                for(l = 0; l < multiple-1; l++) {
-                    P[k+l] = xlP[l];
-                }
-                P[k+multiple-1] = oldP[j];
-                k += multiple;
-            }
-            ct *= multiple;
-            side /= factor;
-        }
-        /*
-        var txt = "";
-        for (i = 0; i < ct; i++)
-            txt = txt + " " + P[i];
-        alert(txt);
-        */
-        var ang = Math.PI;
-        var mycanvas = document.getElementById('mycanvas');
-        var context = mycanvas.getContext('2d');
-        context.clearRect(0, 0, mycanvas.width, mycanvas.height);
-        context.strokeStyle = "rgb(0,127,255)";                     //defines color of lines
-        context.fillStyle = "rgb(255,127,0)";                       //defines coler to be filled in diagram.
-        var xOld, yOld;
-        var position = typ%2;
-        var cx = 500, cy = 330 + position*270, rx = 280, ry = -280; //initial point information.
-        x = 0.5;
-        y = 0.5;
-        context.beginPath();                                    //function to begin the path.
-        context.moveTo(cx + x * rx, cy + y * ry);               //goes to specified new point drawing a straight line.
-        for (i = 0; i < ct; i++) {                              // changes directions.
-            x += side * Math.cos(ang);
-            y += side * Math.sin(ang);
-            context.lineTo(cx + x * rx, cy + y * ry);
-            ang += P[i] * Math.PI/3;                            //changes information about angles which is already stored case wise.
-        }
-        context.closePath();                        //closes the path.
-        context.fill();                             // fills specified color in diagram.
-        context.stroke();
-    }
-
-    // drawSnowFlake(1);
-    // drawSnowFlake(2);
-
-    function typeChange()              // function to change type.
-    {
-        var ntypesCtl = document.getElementById('ntypes');
-        typ = ntypesCtl.selectedIndex;
-        levelChange();
-    }
-
-
-    function levelChange()         // function to change level.
-    {
-        var nLevelsCtl = document.getElementById('nLevels');
-        nLev = nLevelsCtl.selectedIndex;
-        drawSnowFlake(typ, nLev);
-    }
-
-    typeChange();
-    levelChange();
-
-    //-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geometric Fractals</title>
+  <meta name="description" content="An interactive illustration of how repeating one simple geometric step builds fractals such as the Koch snowflake and the Sierpinski triangle.">
+  <link rel="icon" href="/images/profile_pic.JPG">
+  <script>
+    // Light/dark theme, set before first paint. Same localStorage key ("pref-theme") as the
+    // landing page and the content site, which share this origin, so the choice carries over.
+    (function () {
+      var saved = localStorage.getItem("pref-theme");
+      var system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = saved || system;
+    })();
   </script>
+  <style>
+    /* Palette matches the landing page (sameer-shah.github.io/style.css). */
+    :root {
+      color-scheme: light;
+      --fg: #1f2328;
+      --muted: #656d76;
+      --bg: #ffffff;
+      --card: #f6f8fa;
+      --border: #d0d7de;
+      --accent: #2563eb;
+      --fill-a: #a5b4fc;
+      --fill-b: #f9a8d4;
+      --shape-stroke: #4f46e5;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --fg: #e6edf3;
+      --muted: #8d96a0;
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --accent: #60a5fa;
+      --fill-a: #4338ca;
+      --fill-b: #be185d;
+      --shape-stroke: #c7d2fe;
+    }
 
-</BODY>
-</HTML>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--fg);
+      background: var(--bg);
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 3rem;
+    }
+
+    a { color: var(--accent); text-underline-offset: 2px; }
+
+    .home {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .home:hover, .home:focus-visible { color: var(--fg); text-decoration: underline; }
+
+    h1 { margin: 0 0 0.5rem; font-size: 2.2rem; line-height: 1.2; }
+    .lede { margin: 0 0 2.5rem; color: var(--muted); font-size: 1.1rem; }
+
+    section { margin-bottom: 2.75rem; }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+
+    p { margin: 0 0 0.85rem; }
+
+    /* Theme toggle, pinned top right as on the landing page */
+    #theme-toggle {
+      position: absolute;
+      top: 15px;
+      right: 24px;
+      display: inline-flex;
+      padding: 0.25rem;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    #theme-toggle:hover, #theme-toggle:focus-visible { color: var(--fg); }
+    #theme-toggle svg { width: 22px; height: 22px; }
+    #theme-toggle .sun { display: none; }
+    :root[data-theme="dark"] #theme-toggle .sun { display: block; }
+    :root[data-theme="dark"] #theme-toggle .moon { display: none; }
+
+    /* Explorer */
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      padding: 1.25rem;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .control label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+    .control select {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      font: inherit;
+      color: var(--fg);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .control select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    .control .label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+    .stepper {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .stepper button {
+      flex: none;
+      width: 2.75rem;
+      border: 0;
+      background: none;
+      color: var(--fg);
+      font: inherit;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .stepper button:hover:not(:disabled) { background: var(--card); }
+    .stepper button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .stepper button:disabled { color: var(--border); cursor: default; }
+    .stepper output {
+      flex: 1;
+      padding: 0.5rem 0;
+      text-align: center;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .stepper output small { color: var(--muted); font-weight: 400; }
+    .hint { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+
+    .stage {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    #fractal { display: block; width: 100%; aspect-ratio: 1 / 1; }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin: 0.85rem 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .stats strong { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+    .about-shape {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 1.25rem;
+      align-items: start;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .about-shape p { margin-bottom: 0.5rem; }
+    .rule figcaption { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 0.3rem; }
+    #rule {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+
+    ol.steps { margin: 0 0 0.85rem; padding-left: 1.25rem; }
+    ol.steps li { margin-bottom: 0.35rem; }
+
+    footer {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: inherit; }
+
+    @media (max-width: 560px) {
+      main { padding-top: 3rem; }
+      h1 { font-size: 1.8rem; }
+      .controls { grid-template-columns: 1fr; }
+      .about-shape { grid-template-columns: 1fr; }
+      .rule { max-width: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" type="button" aria-label="Toggle dark theme" title="Toggle theme">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </button>
+
+  <main>
+    <a class="home" href="/">← Sameer Shah</a>
+
+    <header>
+      <h1>Geometric Fractals</h1>
+      <p class="lede">
+        One simple geometric step, repeated over and over, can turn a plain triangle into a
+        shape of endless detail.
+      </p>
+    </header>
+
+    <section id="what">
+      <h2>What is a fractal?</h2>
+      <p>
+        A <strong>fractal</strong> is a shape that keeps showing detail however closely you look
+        at it. Many fractals are <em>self-similar</em>: zoom in on a small piece and you find a
+        smaller copy of the whole. Coastlines, ferns, snowflakes, lightning and river networks
+        all have this quality in nature.
+      </p>
+      <p>
+        You don't need complicated maths to make one. Take a starting shape and a rule such as
+        "replace every straight edge with this bent line", apply the rule to every edge, then
+        apply it again to all the new, smaller edges, and keep going. Each round adds finer
+        detail. In the limit the outline of the Koch snowflake grows infinitely long while still
+        enclosing a finite area.
+      </p>
+      <p>
+        <a href="https://en.wikipedia.org/wiki/Fractal" target="_blank" rel="noopener">Read
+        more about fractals on Wikipedia →</a>
+      </p>
+    </section>
+
+    <section id="explore">
+      <h2>Explore</h2>
+      <div class="card">
+        <div class="controls">
+          <div class="control">
+            <label for="type">Fractal type</label>
+            <select id="type"></select>
+            <p class="hint">
+              The rule that bends each edge. Every type starts from the same triangle; only the
+              replacement shape differs.
+            </p>
+          </div>
+          <div class="control">
+            <span class="label" id="level-label">Level</span>
+            <div class="stepper" role="group" aria-labelledby="level-label">
+              <button type="button" id="level-down" aria-label="Previous level">−</button>
+              <output id="level-value" aria-live="polite"></output>
+              <button type="button" id="level-up" aria-label="Next level">+</button>
+            </div>
+            <p class="hint">
+              Level 1 is the plain triangle; each step up applies the rule once more. Press +
+              one step at a time to watch the detail build up.
+            </p>
+          </div>
+        </div>
+
+        <div class="stage">
+          <canvas id="fractal" role="img" aria-label="Fractal drawing"></canvas>
+        </div>
+
+        <ul class="stats" aria-live="polite">
+          <li>Edges: <strong id="stat-edges"></strong></li>
+          <li>Each edge: <strong id="stat-length"></strong> of the original side</li>
+          <li>Outline length: <strong id="stat-perimeter"></strong> the triangle's</li>
+        </ul>
+
+        <div class="about-shape">
+          <div>
+            <h3 id="shape-name"></h3>
+            <p id="shape-desc"></p>
+            <p id="shape-link"></p>
+          </div>
+          <figure class="rule" style="margin:0">
+            <canvas id="rule" role="img" aria-label="The rule applied to a single edge"></canvas>
+            <figcaption>The rule: one edge (dashed) becomes this</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How the drawing works</h2>
+      <p>
+        Every shape here is drawn as a single walk around the outline, like a pen that only
+        knows two commands: <em>go straight</em> and <em>turn</em> by a multiple of 60°.
+      </p>
+      <ol class="steps">
+        <li>Level 1 walks along three equal sides, turning 120° at each corner: a triangle.</li>
+        <li>
+          To go up a level, each straight stretch is replaced by the rule's shorter walk (the
+          small diagram above), scaled down so it still starts and ends at the same points.
+        </li>
+        <li>
+          Repeating this multiplies the number of edges each time. The Koch snowflake goes
+          3 → 12 → 48 → 192…, and each edge is a third as long as before.
+        </li>
+      </ol>
+      <p>
+        Because each edge becomes 4 edges a third as long, the Koch outline grows by 4/3 at
+        every level. Repeat forever and its length is infinite.
+      </p>
+    </section>
+
+    <footer>
+      <a href="https://github.com/sameer-shah/fractals_geometric">Source on GitHub</a>
+      · <a href="/">Back to home</a>
+    </footer>
+  </main>
+
+  <script>
+    // Each fractal is a "turtle" walk: move one edge forward, then turn by k × 60°.
+    //   start  – turns after each side of the level-0 triangle (2 = +120°, -2 = -120°).
+    //   rule   – turns inside the shape that replaces one edge; it has rule.length + 1 edges.
+    //   factor – how many times shorter the new edges are than the edge they replace.
+    //   maxLevel – deepest level offered: past it, edges are under a pixel and the path grows
+    //              too long for the browser to draw.
+    var FRACTALS = [
+      {
+        name: "Koch snowflake",
+        start: [2, 2, 2], rule: [-1, 2, -1], factor: 3, maxLevel: 6,
+        desc: "The middle third of every edge is pushed outward into a small triangle. The " +
+              "outline grows by 4/3 at each level, so it becomes infinitely long while the " +
+              "area stays finite.",
+        wiki: "https://en.wikipedia.org/wiki/Koch_snowflake"
+      },
+      {
+        name: "Koch anti-snowflake",
+        start: [-2, -2, -2], rule: [-1, 2, -1], factor: 3, maxLevel: 6,
+        desc: "The same rule as the snowflake, but the triangle is walked the other way round, " +
+              "so each new bump points inward. Instead of growing, the shape is carved away.",
+        wiki: "https://en.wikipedia.org/wiki/Koch_snowflake#Variants_of_the_Koch_curve"
+      },
+      {
+        name: "Triangles on both sides",
+        start: [2, 2, 2], rule: [-1, 2, 1, 2, 2, 0], factor: 3, maxLevel: 5,
+        desc: "The middle third of every edge grows a triangle on both sides: one outward and " +
+              "one inward. The overlapping copies build a lacy pattern of nested triangles.",
+        wiki: ""
+      },
+      {
+        name: "Triangles on both sides, inverted",
+        start: [-2, -2, -2], rule: [-1, 2, 1, 2, 2, 0], factor: 3, maxLevel: 5,
+        desc: "The two-sided rule again, with the starting triangle walked the other way round. " +
+              "That changes which pieces overlap, giving a different lace pattern.",
+        wiki: ""
+      },
+      {
+        name: "Alternating triangles",
+        start: [2, 2, 2], rule: [-1, 2, -1, 1, -2, 1], factor: 5, maxLevel: 4,
+        desc: "Every edge is split into fifths. One triangle bulges outward and the next dents " +
+              "inward, so the outline wiggles like a zig-zag coastline at every scale.",
+        wiki: ""
+      },
+      {
+        name: "Sierpinski triangle",
+        start: [2, 2, 2], rule: [-2, 2, 2, -2], factor: 2, maxLevel: 6, cutout: true,
+        desc: "A solid triangle with its middle cut out, leaving three half-size triangles. " +
+              "Each level cuts the middle out of every solid triangle left. Here the walk " +
+              "traces the holes: each edge doubles back to trace a half-size hole beside it, " +
+              "so level 1 already shows the first hole.",
+        wiki: "https://en.wikipedia.org/wiki/Sierpi%C5%84ski_triangle"
+      }
+    ];
+
+    var typeSelect = document.getElementById("type");
+    var levelValue = document.getElementById("level-value");
+    var levelDown = document.getElementById("level-down");
+    var levelUp = document.getElementById("level-up");
+    // Steps applied so far (0 = plain triangle). Shown to the reader counting from 1.
+    var level = 2;
+    var canvas = document.getElementById("fractal");
+    var ruleCanvas = document.getElementById("rule");
+
+    FRACTALS.forEach(function (f, i) { typeSelect.add(new Option(f.name, i)); });
+
+    // Clamp the level to the chosen type's range and update the stepper.
+    function syncLevel() {
+      var max = FRACTALS[typeSelect.value].maxLevel;
+      level = Math.max(0, Math.min(level, max));
+      levelValue.innerHTML = (level + 1) + " <small>of " + (max + 1) + "</small>";
+      levelDown.disabled = level === 0;
+      levelUp.disabled = level === max;
+    }
+
+    // Unit vectors for the six directions, 60° apart.
+    var DX = [], DY = [];
+    for (var d = 0; d < 6; d++) {
+      DX.push(Math.cos(d * Math.PI / 3));
+      DY.push(Math.sin(d * Math.PI / 3));
+    }
+
+    // Build the list of turns for the whole outline at the given level. Going up a level, each
+    // old turn is preceded by the rule's turns, i.e. every edge is replaced by the rule's walk.
+    function buildTurns(f, level) {
+      var turns = Int8Array.from(f.start);
+      var m = f.rule.length + 1;
+      for (var i = 0; i < level; i++) {
+        var next = new Int8Array(turns.length * m);
+        var k = 0;
+        for (var j = 0; j < turns.length; j++) {
+          for (var r = 0; r < f.rule.length; r++) next[k++] = f.rule[r];
+          next[k++] = turns[j];
+        }
+        turns = next;
+      }
+      return turns;
+    }
+
+    // Walk the turns, calling visit(x, y) at each vertex. Starts heading left (180°), as the
+    // original drawing did, so the triangle sits point-down / point-up the same way.
+    function walk(turns, visit) {
+      var x = 0, y = 0, dir = 3;
+      visit(x, y);
+      for (var i = 0; i < turns.length; i++) {
+        x += DX[dir];
+        y += DY[dir];
+        visit(x, y);
+        dir = (((dir + turns[i]) % 6) + 6) % 6;
+      }
+    }
+
+    // For a cut-out fractal the level-0 triangle is the middle hole of a triangle twice its
+    // size. Its corners are visited every `stride` vertices; reflect each across the others.
+    function outerTriangle(turns, stride) {
+      var v = [], i = 0;
+      walk(turns, function (x, y) { if (i % stride === 0 && v.length < 3) v.push([x, y]); i++; });
+      var a = v[0], b = v[1], c = v[2];
+      return [[a[0] + b[0] - c[0], a[1] + b[1] - c[1]],
+              [b[0] + c[0] - a[0], b[1] + c[1] - a[1]],
+              [c[0] + a[0] - b[0], c[1] + a[1] - b[1]]];
+    }
+
+    // Diagonal gradient across the canvas between the two theme fill colours.
+    function shapeFill(ctx, c) {
+      var g = ctx.createLinearGradient(0, 0, c.width, c.height);
+      g.addColorStop(0, themeColor("--fill-a"));
+      g.addColorStop(1, themeColor("--fill-b"));
+      return g;
+    }
+
+    function themeColor(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // Size a canvas's drawing buffer to its displayed size, for sharp lines on any screen.
+    function fitCanvas(c) {
+      var ratio = window.devicePixelRatio || 1;
+      var w = Math.round(c.clientWidth * ratio), h = Math.round(c.clientHeight * ratio);
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      return ratio;
+    }
+
+    // Scale and centre a walk so it fills the canvas with some padding. Returns a mapper.
+    function fitTransform(turns, w, h, pad, extra) {
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      function grow(x, y) {
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+      walk(turns, grow);
+      (extra || []).forEach(function (p) { grow(p[0], p[1]); });
+      var s = Math.min((w - 2 * pad) / (maxX - minX || 1), (h - 2 * pad) / (maxY - minY || 1));
+      var ox = (w - s * (maxX - minX)) / 2, oy = (h - s * (maxY - minY)) / 2;
+      // Flip y so "up" in the maths is up on screen.
+      return { s: s, x: function (x) { return ox + (x - minX) * s; },
+                     y: function (y) { return oy + (maxY - y) * s; } };
+    }
+
+    function drawFractal() {
+      var f = FRACTALS[typeSelect.value];
+      syncLevel();
+      var turns = buildTurns(f, level);
+
+      var ratio = fitCanvas(canvas);
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      var m = f.rule.length + 1;
+      var outer = f.cutout ? outerTriangle(turns, Math.pow(m, level)) : null;
+
+      var t = fitTransform(turns, canvas.width, canvas.height, 24 * ratio, outer);
+      if (outer) {
+        // Solid triangle first; the walk below then cuts the holes out of it.
+        ctx.beginPath();
+        outer.forEach(function (p, i) {
+          if (i === 0) ctx.moveTo(t.x(p[0]), t.y(p[1])); else ctx.lineTo(t.x(p[0]), t.y(p[1]));
+        });
+        ctx.closePath();
+        ctx.fillStyle = shapeFill(ctx, canvas);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      var first = true;
+      walk(turns, function (x, y) {
+        if (first) { ctx.moveTo(t.x(x), t.y(y)); first = false; }
+        else ctx.lineTo(t.x(x), t.y(y));
+      });
+      ctx.closePath();
+      ctx.fillStyle = outer ? themeColor("--bg") : shapeFill(ctx, canvas);
+      ctx.strokeStyle = themeColor("--shape-stroke");
+      // Thinner lines as edges get shorter, and none once edges are tiny, so fine detail
+      // doesn't turn into a solid smear of outline.
+      ctx.lineWidth = Math.min(2 * ratio, t.s / 6);
+      ctx.lineJoin = "round";
+      // Even-odd: where copies overlap an even number of times the shape is left empty, which
+      // gives the lace patterns. A cut-out walk fills all its holes (non-zero).
+      ctx.fill(outer ? "nonzero" : "evenodd");
+      if (ctx.lineWidth >= 0.5 * ratio) ctx.stroke();
+
+      // Stats and description.
+      document.getElementById("stat-edges").textContent =
+        (f.start.length * Math.pow(m, level)).toLocaleString();
+      document.getElementById("stat-length").textContent =
+        level === 0 ? "the full length" : "1/" + Math.pow(f.factor, level).toLocaleString();
+      var growth = Math.pow(m / f.factor, level);
+      document.getElementById("stat-perimeter").textContent =
+        "×" + (growth < 100 ? growth.toFixed(2) : Math.round(growth).toLocaleString());
+
+      document.getElementById("shape-name").textContent = f.name;
+      document.getElementById("shape-desc").textContent = f.desc;
+      var link = document.getElementById("shape-link");
+      link.innerHTML = "";
+      if (f.wiki) {
+        var a = document.createElement("a");
+        a.href = f.wiki; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Read about the " + f.name + " on Wikipedia →";
+        link.appendChild(a);
+      }
+      canvas.setAttribute("aria-label", f.name + " at level " + (level + 1));
+
+      drawRule(f);
+    }
+
+    // Small diagram: the original edge (dashed) and the rule's walk that replaces it.
+    function drawRule(f) {
+      var ratio = fitCanvas(ruleCanvas);
+      var ctx = ruleCanvas.getContext("2d");
+      var w = ruleCanvas.width, h = ruleCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Walk the rule from (0,0) heading right; it ends at (factor, 0).
+      var pts = [[0, 0]], x = 0, y = 0, dir = 0;
+      for (var i = 0; i <= f.rule.length; i++) {
+        x += DX[dir]; y += DY[dir];
+        pts.push([x, y]);
+        if (i < f.rule.length) dir = (((dir + f.rule[i]) % 6) + 6) % 6;
+      }
+      // Fit the walk (and the dashed edge from 0 to factor) inside the box.
+      var minY = 0, maxY = 0;
+      pts.forEach(function (p) { minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); });
+      var pad = 16 * ratio;
+      var s = Math.min((w - 2 * pad) / f.factor, (h - 2 * pad) / (maxY - minY || 1));
+      var x0 = (w - s * f.factor) / 2, y0 = (h + s * (maxY + minY)) / 2;
+      function px(p) { return [x0 + p[0] * s, y0 - p[1] * s]; }
+
+      ctx.setLineDash([4 * ratio, 4 * ratio]);
+      ctx.strokeStyle = themeColor("--muted");
+      ctx.lineWidth = 1 * ratio;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0); ctx.lineTo(x0 + s * f.factor, y0);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.strokeStyle = themeColor("--shape-stroke");
+      ctx.lineWidth = 2 * ratio;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      pts.forEach(function (p, i) {
+        var q = px(p);
+        if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = themeColor("--shape-stroke");
+      [pts[0], pts[pts.length - 1]].forEach(function (p) {
+        var q = px(p);
+        ctx.beginPath(); ctx.arc(q[0], q[1], 3 * ratio, 0, 2 * Math.PI); ctx.fill();
+      });
+    }
+
+    typeSelect.addEventListener("change", drawFractal);
+    levelDown.addEventListener("click", function () { level--; drawFractal(); });
+    levelUp.addEventListener("click", function () { level++; drawFractal(); });
+
+    var pending = false;
+    window.addEventListener("resize", function () {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () { pending = false; drawFractal(); });
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      localStorage.setItem("pref-theme", next);
+      drawFractal();
+    });
+
+    drawFractal();
+  </script>
+</body>
+</html>
